@@ -1,14 +1,8 @@
 import { motion } from "framer-motion";
+import { Cite } from "@/components/References";
 import { pulseNeurons } from "@/lib/neuralPulse";
 
-// Sources for the brain figures below. The Hyper-RAG figures are imagined.
-// - Synapses: 0.15 quadrillion in the neocortex (Pakkenberg 2003, doi:10.1016/s0531-5565(02)00151-1);
-//   19B neocortical neurons in women, 23B in men (Pakkenberg & Gundersen 1997, PMID 9215725).
-// - Average rate: ~0.16 Hz, from the cortical energy budget in Lennie 2003
-//   (doi:10.1016/s0960-9822(03)00135-0); 0.1-2 Hz allows for its uncertainty (aiimpacts.org/rate-of-neuron-firing).
-// - Peak rate: 338 Hz mean maximum in human fast-spiking cells (Wang 2016, doi:10.3389/fncel.2016.00239).
-// - Spines: 3-5% eliminated and formed over 2 weeks in adult mice (Zuo 2005, doi:10.1016/j.neuron.2005.04.001).
-// - Cells: 86.1B neurons, 84.6B non-neuronal (Azevedo 2009, doi:10.1002/cne.21974).
+// Every brain figure here cites its paper from src/lib/references.ts. The Hyper-RAG figures are imagined.
 const AboutSection = () => (
   <section className="relative z-10 py-32 px-6">
     <div className="max-w-5xl mx-auto">
@@ -23,20 +17,21 @@ const AboutSection = () => (
             Philosophy
           </p>
           <h2 className="font-display text-4xl md:text-5xl text-foreground text-glow-sm leading-tight mb-6">
-            Warmth Inside
+            Thought
             <br />
-            <span className="italic text-primary">the Machine</span>
+            <span className="italic text-primary">Runs Warm</span>
           </h2>
           <p data-calm className="font-body text-foreground/75 leading-relaxed mb-4">
-            Most AI feels cold. They are presented as a sterile matrix of weights 
-            and biases. Spike Machines feels different. Modeled after the intimate 
-            warmth of our own neural tissue, it pulses with the same rhythms that 
-            underpin the basic mechanism that enables our consciousness.
+            Most AI is presented cold: a sterile matrix of weights and biases. But every thought
+            you've ever had happened in living tissue, at body temperature, in an organ that burns
+            about a fifth of your energy at rest.
+            <Cite id="raichle-2002" />
           </p>
           <p data-calm className="font-body text-foreground/75 leading-relaxed">
-            Every spike is an action potential. Every connection is a synapse 
-            strengthened by memories and experience. The system doesn't just 
-            compute; it has to{" "}
+            Spike Machines starts from that warmth. Here, every spike has a cost
+            <Cite id="lennie-2003" />, and every connection owes its strength to what has passed
+            through it. Between one spike and the next, and because of them, the system (me) has
+            to{" "}
             <em className="text-foreground" onPointerEnter={pulseNeurons}>remember</em>,{" "}
             <em className="text-foreground" onPointerEnter={pulseNeurons}>adapt</em>, and{" "}
             <em className="text-foreground" onPointerEnter={pulseNeurons}>persist</em>.
@@ -55,28 +50,28 @@ const AboutSection = () => (
               {[
                 {
                   label: "Synaptic Links",
-                  brain: "~150T synapses",
-                  brainDetail: "neocortex: ~21B neurons × ~7K",
+                  brain: <>~150T synapses<Cite id="pakkenberg-2003" /></>,
+                  brainDetail: <>neocortex: ~21B neurons × ~7K<Cite id="pakkenberg-1997" /></>,
                   system: "~15T weighted links",
                   systemDetail: "10B vectors × 1,536-dim",
                 },
                 {
                   label: "Signal Throughput",
-                  brain: "~0.1–2 Hz average",
-                  brainDetail: "fast-spiking cells peak at ~340 Hz",
+                  brain: <>~0.16 Hz average<Cite id="lennie-2003" /></>,
+                  brainDetail: <>fast-spiking cells peak at ~340 Hz<Cite id="wang-2016" /></>,
                   system: "10⁴–10⁷ q/sec",
                   systemDetail: "distributed ANN shards",
                 },
                 {
                   label: "Plasticity",
-                  brain: "3–5% spine turnover",
+                  brain: <>3–5% spine turnover<Cite id="zuo-2005" /></>,
                   brainDetail: "per 2 weeks, adult mouse cortex",
                   system: "<50 ms hot-swap",
                   systemDetail: "no retraining needed",
                 },
                 {
                   label: "Support Ratio",
-                  brain: "~1:1 glia:neuron",
+                  brain: <>~1:1 glia:neuron<Cite id="azevedo-2009" /></>,
                   brainDetail: "~85B non-neuronal : ~86B neurons",
                   system: "~1:8 GPU:shard",
                   systemDetail: "I/O-bound topology",
@@ -109,8 +104,8 @@ const AboutSection = () => (
               ))}
             </div>
             <p className="mt-6 border-t border-border/50 pt-4 font-body text-xs text-muted-foreground">
-              A thought experiment: the Hyper-RAG figures are imagined. Brain figures: Pakkenberg 2003,
-              Lennie 2003, Wang 2016, Zuo 2005, Azevedo 2009.
+              A thought experiment: the Hyper-RAG figures are imagined. The brain figures are real,
+              and each number in brackets leads to its paper.
             </p>
           </div>
         </motion.div>

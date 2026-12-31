@@ -33,7 +33,7 @@ pnpm test src/neural/activity.test.ts -t "pulse"      # one test by name
 
 Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. `BehindSection` (`cvEntryId`) and the Sandbook card in `FeaturesSection`, whose repo is private, link to single entries on the CV site by element id; that site opens the entry named in the URL hash, so check the id exists there before adding or changing one.
 
-In `AboutSection`, the brain figures are real and their sources are cited in the comment at the top of the file; the Hyper-RAG figures are imagined. Update the comment and the on-page credits with any brain figure.
+In `AboutSection`, the brain figures are real and the Hyper-RAG figures are imagined. Each brain figure carries a `<Cite id=… />` to its paper in `src/lib/references.ts`, which `References` lists in a dropdown in the footer. Numbers follow the order of that array, so keep it in the order the page cites. Check that the paper states the figure before adding or changing one.
 
 ### Neural background
 
