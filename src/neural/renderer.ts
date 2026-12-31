@@ -253,12 +253,16 @@ export const createRenderer = (canvas: HTMLCanvasElement, connectome: Connectome
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
   if (!gl) return null;
 
-  const substrate = createProgram(gl, SUBSTRATE_VERTEX, SUBSTRATE_FRAGMENT);
-  const halo = createProgram(gl, HALO_VERTEX, HALO_FRAGMENT);
-  const ember = createProgram(gl, EMBER_VERTEX, EMBER_FRAGMENT);
-  const fibre = createProgram(gl, FIBRE_VERTEX, FIBRE_FRAGMENT);
+  // The driver compiles the shaders while the noise and the mesh are made. Asking for a program sooner would wait for it.
+  const compiling = [
+    startProgram(gl, SUBSTRATE_VERTEX, SUBSTRATE_FRAGMENT),
+    startProgram(gl, HALO_VERTEX, HALO_FRAGMENT),
+    startProgram(gl, EMBER_VERTEX, EMBER_FRAGMENT),
+    startProgram(gl, FIBRE_VERTEX, FIBRE_FRAGMENT),
+  ];
   const noise = createNoiseTexture(gl);
   const mesh = uploadMesh(gl, buildMesh(connectome));
+  const [substrate, halo, ember, fibre] = compiling.map(program => finishProgram(gl, program));
   const empty = gl.createVertexArray();
 
   const places = new Float32Array(connectome.cells.flatMap(({ x, y, depth }) => [x, y, depth]));
@@ -326,51 +330,60 @@ interface Program {
   at(uniform: string): WebGLUniformLocation | null;
 }
 
-const createProgram = (gl: WebGL2RenderingContext, vertex: string, fragment: string): Program => {
+const startProgram = (gl: WebGL2RenderingContext, vertex: string, fragment: string) => {
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-    const shader = gl.createShader(type);
+  const shaders = ([[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const).map(([type, source]) => {
+    const shader = gl.createShader(type)!;
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) {
-      throw new Error(`Neural shader: ${gl.getShaderInfoLog(shader)}`);
-    }
     gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
+    return shader;
+  });
   gl.linkProgram(program);
+  return { program, shaders };
+};
+
+const finishProgram = (
+  gl: WebGL2RenderingContext, { program, shaders }: ReturnType<typeof startProgram>
+): Program => {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {
-    throw new Error(`Neural shader: ${gl.getProgramInfoLog(program)}`);
+    const logs = [...shaders.map(shader => gl.getShaderInfoLog(shader)), gl.getProgramInfoLog(program)];
+    throw new Error(`Neural shader: ${logs.filter(Boolean).join("\n")}`);
   }
+  shaders.forEach(shader => gl.deleteShader(shader));
   const locations = new Map<string, WebGLUniformLocation | null>();
   const at = (uniform: string) => {
     if (!locations.has(uniform)) locations.set(uniform, gl.getUniformLocation(program, uniform));
-    return locations.get(uniform);
+    return locations.get(uniform) ?? null;
   };
   return { program, at };
 };
 
-/** Layered value noise that tiles, baked once so the substrate costs three texture reads per pixel. */
+/** Layered value noise that tiles, baked once so the substrate costs two texture reads per pixel. */
 const createNoiseTexture = (gl: WebGL2RenderingContext) => {
   const sum = new Float32Array(NOISE_SIZE * NOISE_SIZE);
   let weight = 0.5;
   for (let cells = 4; cells <= 64; cells *= 2, weight /= 2) {
     const lattice = Float32Array.from({ length: cells * cells }, () => Math.random());
-    const valueAt = (cx: number, cy: number) => lattice[(cy % cells) * cells + (cx % cells)];
-    const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
-    for (let y = 0; y < NOISE_SIZE; y++) {
-      for (let x = 0; x < NOISE_SIZE; x++) {
-        const [u, v] = [(x / NOISE_SIZE) * cells, (y / NOISE_SIZE) * cells];
-        const [cx, cy] = [Math.floor(u), Math.floor(v)];
-        const [fx, fy] = [ease(u - cx), ease(v - cy)];
-        const top = valueAt(cx, cy) * (1 - fx) + valueAt(cx + 1, cy) * fx;
-        const bottom = valueAt(cx, cy + 1) * (1 - fx) + valueAt(cx + 1, cy + 1) * fx;
-        sum[y * NOISE_SIZE + x] += weight * (top * (1 - fy) + bottom * fy);
-      }
-    }
+    // For each row, and equally each column: the lattice lines around it, and how far it is from one to the other.
+    const lines = Array.from({ length: NOISE_SIZE }, (_, i) => {
+      const position = (i / NOISE_SIZE) * cells;
+      const before = Math.floor(position);
+      const t = position - before;
+      return { before, after: (before + 1) % cells, blend: t * t * t * (t * (t * 6 - 15) + 10) };
+    });
+    lines.forEach((row, y) => {
+      const [above, below] = [row.before * cells, row.after * cells];
+      lines.forEach(({ before, after, blend }, x) => {
+        const top = lattice[above + before] * (1 - blend) + lattice[above + after] * blend;
+        const bottom = lattice[below + before] * (1 - blend) + lattice[below + after] * blend;
+        sum[y * NOISE_SIZE + x] += weight * (top * (1 - row.blend) + bottom * row.blend);
+      });
+    });
   }
   // Stretched to the full range, so every visit gets the same share of dark tissue and ember.
-  const [low, high] = sum.reduce(([min, max], value) => [Math.min(min, value), Math.max(max, value)], [1, 0]);
+  const low = sum.reduce((min, value) => Math.min(min, value));
+  const high = sum.reduce((max, value) => Math.max(max, value));
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texImage2D(
@@ -422,10 +435,11 @@ const addRibbon = (
     const before = points[Math.max(0, i - 1)];
     const after = points[Math.min(points.length - 1, i + 1)];
     const length = Math.hypot(after.x - before.x, after.y - before.y) || 1;
-    const normal = [-(after.y - before.y) / length, (after.x - before.x) / length];
-    for (const side of [-1, 1]) {
+    const [normalX, normalY] = [-(after.y - before.y) / length, (after.x - before.x) / length];
+    const lit = gain(point);
+    for (let side = -1; side <= 1; side += 2) {
       vertices.push(
-        point.x, point.y, ...normal, point.halfWidth, side, cell, point.distance, gain(point), atRest, depth
+        point.x, point.y, normalX, normalY, point.halfWidth, side, cell, point.distance, lit, atRest, depth
       );
     }
     if (i > 0) {
