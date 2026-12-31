@@ -64,6 +64,12 @@ What ties them together:
 
 The theme is dark only. Colors are HSL triples in `:root` in `src/index.css`, mapped to Tailwind names in `tailwind.config.ts`; a new color needs both. `index.css` also defines the custom utilities (`text-glow`, `text-glow-sm`, `box-glow`, `border-glow`, `gradient-neural`). The colors of the neural background are constants in the shaders in `src/neural/renderer.ts`, so theme changes do not reach it.
 
+## Deployment
+
+Every push to `main`, from here or from Lovable, goes live at https://www.spikemachines.ai within a minute. Wasmer builds it (app `axonempire/cognitive-canvas`), and the result shows next to the commit on GitHub.
+
+Those deployments run as the Wasmer user who connected the repo. If they fail within a second, with an empty log and "by Unknown user", Wasmer has lost that user: in the app's Git settings, disconnect the repo and connect it again. Connecting it again without disconnecting first changes nothing.
+
 ## Testing
 
 `src/neural/*.test.ts` cover how the network grows and how signals spread, with seeded randomness. `src/App.test.tsx` renders the page and checks its internal links and citations. `src/test/setup.ts` fills in what jsdom lacks (`matchMedia`, `IntersectionObserver`, `canvas.getContext`), so in tests nothing fades in and `NeuralCanvas` draws nothing. Check animations and the renderer in a browser.
