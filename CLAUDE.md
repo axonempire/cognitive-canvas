@@ -1,0 +1,69 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+"Spike Machines" is a personal concept piece, not a product: a single page of static copy sections scrolling over a full-viewport, animated neural-tissue canvas. Its cognitive-science theme is deliberate, and it leads visitors to the author's CV and GitHub projects. Vite + React 18 + TypeScript + Tailwind 3 + shadcn/ui. There is no backend and no data fetching.
+
+The repo is synced with [Lovable](https://lovable.dev): edits made there are committed here automatically, and commits pushed here show up there. Pull before starting work.
+
+## Commands
+
+```sh
+pnpm install
+pnpm dev                                  # http://localhost:8080
+pnpm build                                # outputs to dist/
+pnpm lint
+pnpm exec tsc -p tsconfig.app.json        # type check
+pnpm test                                 # all tests, once
+pnpm test:watch
+pnpm test src/neural/activity.test.ts     # one file
+pnpm test src/neural/activity.test.ts -t "pulse"      # one test by name
+```
+
+- **Use pnpm, not npm** (the README's `npm i` is template text). `package-lock.json` and `bun.lockb` are stale; `npm ci` fails because `framer-motion`, `vitest` and others are missing from the lockfile.
+- **Plain `tsc --noEmit` checks nothing**: the root `tsconfig.json` has `"files": []`. Always pass `-p tsconfig.app.json`. `vite build` does not type check either.
+- **`pnpm lint` already fails** with 3 errors (`ui/command.tsx`, `ui/textarea.tsx`, `tailwind.config.ts`). Compare against that baseline rather than expecting a clean run.
+- The HMR error overlay is disabled in `vite.config.ts`, so compile errors appear only in the terminal and browser console.
+
+## Architecture
+
+`src/pages/Index.tsx` is the whole site: `NeuralCanvas` followed by the section components. The canvas is `fixed`, `z-index: 0` and `pointer-events-none`, so every section must be `relative z-10` to sit above it. Routes go in `src/App.tsx`, above the `*` catch-all.
+
+Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. `BehindSection` (`cvEntryId`) and the Sandbook card in `FeaturesSection`, whose repo is private, link to single entries on the CV site by element id; that site opens the entry named in the URL hash, so check the id exists there before adding or changing one.
+
+In `AboutSection`, the brain figures are real and their sources are cited in the comment at the top of the file; the Hyper-RAG figures are imagined. Update the comment and the on-page credits with any brain figure.
+
+### Neural background
+
+`src/components/NeuralCanvas.tsx` is only the glue: one `useEffect` that sizes the canvas, listens to `window`, and runs the frame loop. It reruns only when `layoutVersion` changes. The work is in three modules under `src/neural/`:
+
+- **`connectome.ts`** grows the network as plain data: cells, neurites (polylines), and synapses. No drawing, no time.
+- **`activity.ts`** decides which cell fires when. It works in seconds, so speed does not depend on the display's refresh rate.
+- **`renderer.ts`** draws with WebGL 2. The network is uploaded once; each frame sends the time, four numbers per cell (`Activity.state`) and the boxes of the text on screen, and the shaders work out how lit every point is. If a shader fails, the error is logged and the page shows without a background.
+
+What ties them together:
+
+- **Every neurite point stores its `distance` from the firing soma.** The shader lights it at `distance / SIGNAL_SPEED` after the firing, and `activity.ts` wakes the next cell at the same moment. Change speeds only through `SIGNAL_SPEED`, or the light and the cause drift apart.
+- **An `input` neurite is a second copy of the target's dendrite**, from the synapse to the soma, drawn only while a signal passes. It belongs to the source cell.
+- **The tissue's drift depends on position, never on the cell** (`breathe` in the shader), so axons stay attached to the dendrites they touch.
+- **Firing** starts spontaneously, from inputs adding up to 1, from the cursor resting near a cell, from a click, or from a pulse: any element can fire the cells around it with `onPointerEnter={pulseNeurons}` (`src/lib/neuralPulse.ts`).
+- **Put `data-calm` on text that sits directly on the canvas.** The tissue sinks out of focus behind it, which keeps the words readable without dimming the rest. At most `MAX_CALM_AREAS` on screen at once. Cards have their own background and do not need it.
+- **Reduced motion** stops the drift but keeps the signals and the slow swell of the embers. If the tissue looks still, check that system setting first.
+- **Resizing** resizes the canvas at once, then grows a new network after a short delay if the width changed or the height changed by more than 25%. Smaller height changes are ignored on purpose: mobile browsers fire them while scrolling, as the address bar hides.
+
+### Styling
+
+The theme is dark only. Colors are HSL triples in `:root` in `src/index.css`, mapped to Tailwind names in `tailwind.config.ts`; a new color needs both. `index.css` also defines the custom utilities (`text-glow`, `text-glow-sm`, `box-glow`, `border-glow`, `gradient-neural`). The colors of the neural background are constants in the shaders in `src/neural/renderer.ts`, so theme changes do not reach it.
+
+### Template leftovers
+
+Most of `src/components/ui/` is unmodified shadcn; the app itself uses only the two toasters and the tooltip provider. `src/App.css` and `src/components/NavLink.tsx` are not imported anywhere, and `QueryClientProvider` is mounted with no queries.
+
+## Testing
+
+`src/neural/*.test.ts` cover how the network grows and how signals spread, with seeded randomness. The rest of the site has only a placeholder test. `src/test/setup.ts` stubs `matchMedia`, but jsdom has two other gaps:
+
+- `IntersectionObserver` is missing, so rendering the full page, or any section that uses framer-motion's `whileInView`, throws until it is stubbed.
+- `canvas.getContext` is not implemented, so `NeuralCanvas` mounts but draws nothing. Check changes to the renderer in a browser.
