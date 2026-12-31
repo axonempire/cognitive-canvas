@@ -16,7 +16,6 @@ const Index = () => {
       <AboutSection />
       <BehindSection />
       <Footer />
-      <div style={{display:"none"}}>Hello from Wasmer</div>
     </div>
   );
 };
