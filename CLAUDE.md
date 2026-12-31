@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Spike Machines" is a personal concept piece, not a product: a single page of static copy sections scrolling over a full-viewport, animated neural-tissue canvas. Its cognitive-science theme is deliberate, and it leads visitors to the author's CV and GitHub projects. Vite + React 18 + TypeScript + Tailwind 3 + shadcn/ui. There is no backend and no data fetching.
+"Spike Machines" is a personal concept piece, not a product: a single page of static copy sections scrolling over a full-viewport, animated neural-tissue canvas. Its cognitive-science theme is deliberate, and it leads visitors to the author's CV and GitHub projects. Vite + React 18 + TypeScript + Tailwind 3 + framer-motion. There is no backend, no router and no data fetching.
 
 The repo is synced with [Lovable](https://lovable.dev): edits made there are committed here automatically, and commits pushed here show up there. Pull before starting work.
 
@@ -22,18 +22,23 @@ pnpm test src/neural/activity.test.ts     # one file
 pnpm test src/neural/activity.test.ts -t "pulse"      # one test by name
 ```
 
-- **Use pnpm, not npm** (the README's `npm i` is template text). `package-lock.json` and `bun.lockb` are stale; `npm ci` fails because `framer-motion`, `vitest` and others are missing from the lockfile.
+- **Use pnpm here, but keep `package-lock.json` in step**: the host (Wasmer) builds with npm from that file. After changing a dependency, run `npm install --package-lock-only`. The two bun lockfiles come from Lovable and are not kept up to date.
 - **Plain `tsc --noEmit` checks nothing**: the root `tsconfig.json` has `"files": []`. Always pass `-p tsconfig.app.json`. `vite build` does not type check either.
-- **`pnpm lint` already fails** with 3 errors (`ui/command.tsx`, `ui/textarea.tsx`, `tailwind.config.ts`). Compare against that baseline rather than expecting a clean run.
 - The HMR error overlay is disabled in `vite.config.ts`, so compile errors appear only in the terminal and browser console.
 
 ## Architecture
 
-`src/pages/Index.tsx` is the whole site: `NeuralCanvas` followed by the section components. The canvas is `fixed`, `z-index: 0` and `pointer-events-none`, so every section must be `relative z-10` to sit above it. Routes go in `src/App.tsx`, above the `*` catch-all.
+`src/pages/Index.tsx` is the whole site: `NeuralCanvas` followed by the section components. The canvas is `fixed`, `z-index: 0` and `pointer-events-none`, so every section must be `relative z-10` to sit above it. `src/App.tsx` shows it at `/` and `NotFound` anywhere else.
 
 Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. `BehindSection` (`cvEntryId`) and the Sandbook card in `FeaturesSection`, whose repo is private, link to single entries on the CV site by element id; that site opens the entry named in the URL hash, so check the id exists there before adding or changing one.
 
 In `AboutSection`, the brain figures are real and the Hyper-RAG figures are imagined. Each brain figure carries a `<Cite id=… />` to its paper in `src/lib/references.ts`, which `References` lists in a dropdown in the footer. Numbers follow the order of that array, so keep it in the order the page cites. Check that the paper states the figure before adding or changing one.
+
+Entrance animations use framer-motion's `m` elements with `reveal(…)` from `src/lib/reveal.ts`. Import `m` from `framer-motion/m`, not `motion`, which works too but brings the whole library into the download.
+
+The fonts live in `public/fonts` and hold Latin characters only; anything else falls back to a system font. A new font needs a `@font-face` in `src/index.css`, and a preload in `index.html` if the hero uses it.
+
+`index.html` also holds the link preview (`og:` tags). The preview image, `public/og-image.jpg`, is a picture of the hero, so make a new one if the hero changes a lot.
 
 ### Neural background
 
@@ -57,13 +62,6 @@ What ties them together:
 
 The theme is dark only. Colors are HSL triples in `:root` in `src/index.css`, mapped to Tailwind names in `tailwind.config.ts`; a new color needs both. `index.css` also defines the custom utilities (`text-glow`, `text-glow-sm`, `box-glow`, `border-glow`, `gradient-neural`). The colors of the neural background are constants in the shaders in `src/neural/renderer.ts`, so theme changes do not reach it.
 
-### Template leftovers
-
-Most of `src/components/ui/` is unmodified shadcn; the app itself uses only the two toasters and the tooltip provider. `src/App.css` and `src/components/NavLink.tsx` are not imported anywhere, and `QueryClientProvider` is mounted with no queries.
-
 ## Testing
 
-`src/neural/*.test.ts` cover how the network grows and how signals spread, with seeded randomness. The rest of the site has only a placeholder test. `src/test/setup.ts` stubs `matchMedia`, but jsdom has two other gaps:
-
-- `IntersectionObserver` is missing, so rendering the full page, or any section that uses framer-motion's `whileInView`, throws until it is stubbed.
-- `canvas.getContext` is not implemented, so `NeuralCanvas` mounts but draws nothing. Check changes to the renderer in a browser.
+`src/neural/*.test.ts` cover how the network grows and how signals spread, with seeded randomness. `src/App.test.tsx` renders the page and checks its internal links and citations. `src/test/setup.ts` fills in what jsdom lacks (`matchMedia`, `IntersectionObserver`, `canvas.getContext`), so in tests nothing fades in and `NeuralCanvas` draws nothing. Check animations and the renderer in a browser.
