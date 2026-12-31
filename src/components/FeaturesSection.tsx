@@ -141,8 +141,8 @@ const FeaturesSection = () => (
           The Neural Substrate
         </h2>
         <p data-calm className="text-foreground/75 font-body max-w-2xl mx-auto text-lg">
-          Every component mirrors biological neural architecture — 
-          a machine that thinks the way brains do.
+          Every component tries to mirror a biological neural architecture, a machine that thinks
+          (or simulates thinking) the way brains do.
         </p>
       </motion.div>
 
