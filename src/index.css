@@ -10,52 +10,19 @@
     --foreground: 35 25% 88%;
 
     --card: 20 18% 10%;
-    --card-foreground: 35 25% 88%;
-
-    --popover: 20 18% 10%;
-    --popover-foreground: 35 25% 88%;
 
     --primary: 35 85% 55%;
     --primary-foreground: 20 20% 6%;
 
-    --secondary: 350 25% 18%;
-    --secondary-foreground: 35 25% 88%;
-
     --muted: 20 15% 14%;
     --muted-foreground: 25 15% 60%;
 
-    --accent: 15 70% 58%;
-    --accent-foreground: 20 20% 6%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
     --border: 20 15% 18%;
-    --input: 20 15% 18%;
     --ring: 35 85% 55%;
 
-    --radius: 0.75rem;
-
     --neural-glow: 35 90% 60%;
-    --neural-pulse: 15 80% 55%;
-    --neural-dim: 25 20% 25%;
-    --neural-synapse: 40 70% 50%;
-
-    --font-display: 'Instrument Serif', serif;
-    --font-body: 'Space Grotesk', sans-serif;
-
-    --sidebar-background: 20 18% 10%;
-    --sidebar-foreground: 35 25% 88%;
-    --sidebar-primary: 35 85% 55%;
-    --sidebar-primary-foreground: 20 20% 6%;
-    --sidebar-accent: 20 15% 14%;
-    --sidebar-accent-foreground: 35 25% 88%;
-    --sidebar-border: 20 15% 18%;
-    --sidebar-ring: 35 85% 55%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
@@ -67,12 +34,11 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
+    @apply bg-background text-foreground font-body;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    @apply font-display;
   }
 }
 
