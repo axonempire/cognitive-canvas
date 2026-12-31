@@ -13,7 +13,7 @@ The repo is synced with [Lovable](https://lovable.dev): edits made there are com
 ```sh
 pnpm install
 pnpm dev                                  # http://localhost:8080
-pnpm build                                # outputs to dist/
+pnpm build                                # outputs to dist/, with the page's text already in the HTML
 pnpm lint
 pnpm exec tsc -p tsconfig.app.json        # type check
 pnpm test                                 # all tests, once
@@ -28,7 +28,9 @@ pnpm test src/neural/activity.test.ts -t "pulse"      # one test by name
 
 ## Architecture
 
-`src/pages/Index.tsx` is the whole site: `NeuralCanvas` followed by the section components. The canvas is `fixed`, `z-index: 0` and `pointer-events-none`, so every section must be `relative z-10` to sit above it. `src/App.tsx` shows it at `/` and `NotFound` anywhere else.
+`src/pages/Index.tsx` is the whole site: `NeuralCanvas` followed by the section components. The canvas is `fixed`, `z-index: 0` and `pointer-events-none`, so every section must be `relative z-10` to sit above it. Any other address gets `public/404.html` from the host.
+
+`pnpm build` ends with `scripts/prerender.js`, which renders the page into `dist/index.html`, so it can be read before (and without) JavaScript. `src/main.tsx` then hydrates it. So the first render must not touch `window` or `document`, nor differ between visits; do that in effects.
 
 Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. `BehindSection` (`cvEntryId`) and the Sandbook card in `FeaturesSection`, whose repo is private, link to single entries on the CV site by element id; that site opens the entry named in the URL hash, so check the id exists there before adding or changing one.
 
@@ -38,7 +40,7 @@ Entrance animations use framer-motion's `m` elements with `reveal(…)` from `sr
 
 The fonts live in `public/fonts` and hold Latin characters only; anything else falls back to a system font. A new font needs a `@font-face` in `src/index.css`, and a preload in `index.html` if the hero uses it.
 
-`index.html` also holds the link preview (`og:` tags). The preview image, `public/og-image.jpg`, is a picture of the hero, so make a new one if the hero changes a lot.
+`index.html` also holds the link preview (`og:` tags). The preview image, `public/og-image.jpg`, is a picture of the hero, so make a new one if the hero changes a lot. Browsers keep files from `public/` for a year: give a changed font or image a new name.
 
 ### Neural background
 
@@ -55,7 +57,7 @@ What ties them together:
 - **The tissue's drift depends on position, never on the cell** (`breathe` in the shader), so axons stay attached to the dendrites they touch.
 - **Firing** starts spontaneously, from inputs adding up to 1, from the cursor resting near a cell, from a click, or from a pulse: any element can fire the cells around it with `onPointerEnter={pulseNeurons}` (`src/lib/neuralPulse.ts`).
 - **Put `data-calm` on text that sits directly on the canvas.** The tissue sinks out of focus behind it, which keeps the words readable without dimming the rest. At most `MAX_CALM_AREAS` on screen at once. Cards have their own background and do not need it.
-- **Reduced motion** stops the drift but keeps the signals and the slow swell of the embers. If the tissue looks still, check that system setting first.
+- **Reduced motion** stops everything on the page that slides or bounces (`MotionConfig` in `src/App.tsx`). In the tissue it stops the drift but keeps the signals and the slow swell of the embers. If the tissue looks still, check that system setting first.
 - **Resizing** resizes the canvas at once, then grows a new network after a short delay if the width changed or the height changed by more than 25%. Smaller height changes are ignored on purpose: mobile browsers fire them while scrolling, as the address bar hides.
 
 ### Styling
