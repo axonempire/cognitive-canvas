@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { pulseNeurons } from "@/lib/neuralPulse";
 
 // Each phrase stays whole when the line wraps on a phone.
@@ -11,13 +11,13 @@ const HeroSection = () => (
       {/* Ambient glow behind title */}
       <div className="absolute inset-0 gradient-neural pointer-events-none" />
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
         className="relative"
       >
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -32,7 +32,7 @@ const HeroSection = () => (
               </span>{" "}
             </Fragment>
           ))}
-        </motion.p>
+        </m.p>
 
         <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl lg:[@media(max-height:720px)]:text-8xl text-foreground text-glow leading-[0.9] mb-6">
           Spike
@@ -40,7 +40,7 @@ const HeroSection = () => (
           <span className="text-primary italic">Machines</span>
         </h1>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 1 }}
@@ -57,9 +57,9 @@ const HeroSection = () => (
             brand-new artificial connectomes. This has made me better at what I do, and I want to
             think that I understand more about all kinds of topics because of these interactions.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.8 }}
@@ -77,24 +77,24 @@ const HeroSection = () => (
           >
             Meet the Mind Behind It
           </a>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       {/* Scrolling hint */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
         className="absolute bottom-6 left-1/2 -translate-x-1/2"
       >
-        <motion.div
+        <m.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           className="w-5 h-8 rounded-full border border-muted-foreground/30 flex items-start justify-center p-1.5"
         >
           <div className="w-1 h-2 rounded-full bg-primary/60" />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
   </section>
 );

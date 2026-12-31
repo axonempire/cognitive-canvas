@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface ExternalLinkProps {
   href: string;
@@ -11,12 +10,12 @@ interface ExternalLinkProps {
 }
 
 /** A link that leaves the site: opens a new tab, and says so to everyone. */
-const ExternalLink = ({ href, children, className, showArrow = true }: ExternalLinkProps) => (
+const ExternalLink = ({ href, children, className = "", showArrow = true }: ExternalLinkProps) => (
   <a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className={cn("group/link inline-flex items-center gap-1.5", className)}
+    className={`external-link group/link ${className}`}
   >
     {children}
     {showArrow && (

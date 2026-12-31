@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import ExternalLink from "@/components/ExternalLink";
 import { CV_URL, GITHUB_URL } from "@/lib/links";
 import { pulseNeurons } from "@/lib/neuralPulse";
+import { reveal } from "@/lib/reveal";
 
 // The three verbs AboutSection ends on, each answered by real work.
 // `cvEntryId` is an element id on the CV site, which opens that entry when it is in the URL hash.
@@ -35,12 +36,7 @@ const memories = [
 const BehindSection = () => (
   <section id="behind" className="relative z-10 py-32 px-6">
     <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-      <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+      <m.div {...reveal("x", -30, { duration: 0.8 })}>
         <p className="font-body text-xs tracking-[0.3em] uppercase text-primary/85 mb-4">
           Behind the Machine
         </p>
@@ -79,16 +75,13 @@ const BehindSection = () => (
             GitHub
           </ExternalLink>
         </div>
-      </motion.div>
+      </m.div>
 
       <ul className="rounded-2xl border border-border bg-card/60 backdrop-blur-sm px-8 py-2 divide-y divide-border/60">
         {memories.map((memory, i) => (
-          <motion.li
+          <m.li
             key={memory.verb}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
-            viewport={{ once: true }}
+            {...reveal("y", 10, { delay: 0.2 + i * 0.1, duration: 0.5 })}
             onPointerEnter={pulseNeurons}
             onFocus={pulseNeurons}
           >
@@ -109,7 +102,7 @@ const BehindSection = () => (
                 </span>
               </span>
             </ExternalLink>
-          </motion.li>
+          </m.li>
         ))}
       </ul>
     </div>

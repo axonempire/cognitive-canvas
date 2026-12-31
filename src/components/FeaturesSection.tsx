@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { Zap, BrainCircuit, Network, Atom, Waves, CircuitBoard } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
 import { CV_URL, GITHUB_URL } from "@/lib/links";
+import { reveal } from "@/lib/reveal";
 
 const features = [
   {
@@ -79,21 +80,12 @@ const features = [
   },
 ];
 
-const FeatureCard = ({
-  feature,
-  index,
-}: {
-  feature: (typeof features)[0];
-  index: number;
-}) => {
+const FeatureCard = ({ feature, index }: { feature: (typeof features)[number]; index: number }) => {
   const Icon = feature.icon;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      viewport={{ once: true }}
+    <m.div
+      {...reveal("y", 30, { duration: 0.6, delay: index * 0.1 })}
       className="group relative flex flex-col items-start rounded-xl border border-border bg-card/60 backdrop-blur-sm p-6 hover:border-glow hover:box-glow transition-all duration-500"
     >
       <div className="mb-4 inline-flex items-center justify-center rounded-lg bg-muted p-2.5">
@@ -123,18 +115,15 @@ const FeatureCard = ({
           </p>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
 const FeaturesSection = () => (
   <section id="substrate" className="relative z-10 py-32 px-6">
     <div className="max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
+      <m.div
+        {...reveal("y", 20, { duration: 0.6 })}
         className="text-center mb-16"
       >
         <h2 className="font-display text-4xl md:text-5xl text-foreground text-glow-sm mb-4">
@@ -144,7 +133,7 @@ const FeaturesSection = () => (
           Every component tries to mirror a biological neural architecture, a machine that thinks
           (or simulates thinking) the way brains do.
         </p>
-      </motion.div>
+      </m.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map((feature, i) => (
