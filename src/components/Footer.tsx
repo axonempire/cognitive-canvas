@@ -7,7 +7,7 @@ const Footer = () => (
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse-glow" />
         <span className="font-display text-lg text-foreground">Spike Machines</span>
       </div>
-      <p className="font-body text-xs text-muted-foreground tracking-wide">
+      <p data-calm className="font-body text-xs text-muted-foreground tracking-wide">
         A living network. Always firing. Always evolving.
       </p>
     </div>

@@ -22,7 +22,7 @@
     --secondary-foreground: 35 25% 88%;
 
     --muted: 20 15% 14%;
-    --muted-foreground: 25 15% 50%;
+    --muted-foreground: 25 15% 60%;
 
     --accent: 15 70% 58%;
     --accent-foreground: 20 20% 6%;
@@ -58,6 +58,12 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
