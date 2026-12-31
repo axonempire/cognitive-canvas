@@ -111,7 +111,7 @@ const NeuralCanvas = () => {
     };
   }, [layoutVersion]);
 
-  return <canvas ref={canvasRef} className="fixed inset-0 z-0 h-full w-full pointer-events-none" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="fixed inset-0 z-0 h-full w-full pointer-events-none" />;
 };
 
 export default NeuralCanvas;

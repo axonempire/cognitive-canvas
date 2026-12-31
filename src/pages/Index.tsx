@@ -6,18 +6,18 @@ import AboutSection from "@/components/AboutSection";
 import BehindSection from "@/components/BehindSection";
 import Footer from "@/components/Footer";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
-      <NeuralCanvas />
-      <SiteHeader />
+const Index = () => (
+  <div className="min-h-screen bg-background overflow-x-hidden">
+    <NeuralCanvas />
+    <SiteHeader />
+    <main>
       <HeroSection />
       <FeaturesSection />
       <AboutSection />
       <BehindSection />
-      <Footer />
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Index;

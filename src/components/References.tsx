@@ -17,12 +17,13 @@ export const Cite = ({ id }: { id: ReferenceId }) => {
 
   return (
     <sup className="ml-0.5 font-body text-[10px] not-italic leading-none">
+      {/* The ::after makes the small number easier to tap. */}
       <a
         href={`#${anchorOf(id)}`}
         onClick={openList}
         aria-label={`Reference ${index + 1}: ${authors}, ${year}`}
         title={`${authors}, ${year}`}
-        className="px-0.5 text-primary/85 hover:text-primary hover:underline"
+        className="relative px-0.5 text-primary/85 hover:text-primary hover:underline after:absolute after:-inset-x-1.5 after:-inset-y-2.5"
       >
         [{index + 1}]
       </a>
