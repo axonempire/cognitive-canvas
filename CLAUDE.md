@@ -38,9 +38,9 @@ In `AboutSection`, the brain figures are real and the Hyper-RAG figures are imag
 
 Entrance animations use framer-motion's `m` elements with `reveal(…)` from `src/lib/reveal.ts`. Import `m` from `framer-motion/m`, not `motion`, which works too but brings the whole library into the download.
 
-The fonts live in `public/fonts` and hold Latin characters only; anything else falls back to a system font. A new font needs a `@font-face` in `src/index.css`, and a preload in `index.html` if the hero uses it.
+The fonts live in `public/fonts` and hold Latin characters only; anything else falls back to a system font. A new font needs a `@font-face` in `src/index.css`, and a preload in `index.html` if the hero uses it. Browsers keep fonts for a year, so give a changed one a new name.
 
-`index.html` also holds the link preview (`og:` tags). The preview image, `public/og-image.jpg`, is a picture of the hero, so make a new one if the hero changes a lot. Browsers keep files from `public/` for a year: give a changed font or image a new name.
+`index.html` also holds the link preview (`og:` tags). The preview image, `public/og-image.jpg`, is a picture of the hero, so make a new one if the hero changes a lot.
 
 ### Neural background
 
@@ -69,6 +69,13 @@ The theme is dark only. Colors are HSL triples in `:root` in `src/index.css`, ma
 Every push to `main`, from here or from Lovable, goes live at https://www.spikemachines.ai within a minute. Wasmer builds it (app `axonempire/cognitive-canvas`), and the result shows next to the commit on GitHub.
 
 Those deployments run as the Wasmer user who connected the repo. If they fail within a second, with an empty log and "by Unknown user", Wasmer has lost that user: in the app's Git settings, disconnect the repo and connect it again. Connecting it again without disconnecting first changes nothing.
+
+`public/sws.toml` makes browsers check for a new version on every visit, except for fonts and built assets. `app.yaml` tells Wasmer's web server where to find it. A malformed file stops the server from starting, so try a change on the same server after `pnpm build`, then look at the headers with `curl -I http://localhost:8081`:
+
+```sh
+wasmer run wasmer/static-web-server@1.1.0 --net --volume "$PWD/dist:/opt/static_app" \
+  --env SERVER_CONFIG_FILE=/opt/static_app/sws.toml -- --root=/opt/static_app --port=8081
+```
 
 ## Testing
 

@@ -1,0 +1,16 @@
+# Settings for Wasmer's web server (static-web-server). app.yaml points to them.
+# The server does not start if this file is malformed, so try changes first: see
+# "Deployment" in CLAUDE.md.
+
+# By default, browsers keep the page for a day and returning visitors miss
+# updates. With "no-cache" they ask first, and only download what changed.
+[[advanced.headers]]
+source = "**"
+[advanced.headers.headers]
+Cache-Control = "no-cache"
+
+# Safe to keep for a year: these files get a new name when they change.
+[[advanced.headers]]
+source = "/{assets,fonts}/**"
+[advanced.headers.headers]
+Cache-Control = "max-age=31536000"

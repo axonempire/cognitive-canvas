@@ -1,0 +1,5 @@
+# Wasmer adds these to the app's settings on every deployment.
+kind: wasmer.io/App.v0
+env:
+  # The built site, where Vite copies public/sws.toml.
+  SERVER_CONFIG_FILE: /opt/static_app/sws.toml
