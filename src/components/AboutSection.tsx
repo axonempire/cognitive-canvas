@@ -3,40 +3,40 @@ import { Cite } from "@/components/References";
 import { pulseNeurons } from "@/lib/neuralPulse";
 import { reveal } from "@/lib/reveal";
 
-// Every brain figure here cites its paper from src/lib/references.ts. The Hyper-RAG figures are imagined.
+// Every figure is real and cites its source from src/lib/references.ts.
 const comparisons = [
   {
-    label: "Synaptic Links",
+    label: "Connections",
     brain: <>~150T synapses<Cite id="pakkenberg-2003" /></>,
     brainDetail: <>neocortex: ~21B neurons × ~7K<Cite id="pakkenberg-1997" /></>,
-    system: "~15T weighted links",
-    systemDetail: "10B vectors × 1,536-dim",
+    computer: <>405B weights<Cite id="llama-2024" /></>,
+    computerDetail: "in the largest Llama 3.1",
   },
   {
-    label: "Signal Throughput",
-    brain: <>~0.16 Hz average<Cite id="lennie-2003" /></>,
-    brainDetail: <>fast-spiking cells peak at ~340 Hz<Cite id="wang-2016" /></>,
-    system: "10⁴–10⁷ q/sec",
-    systemDetail: "distributed ANN shards",
+    label: "Power",
+    brain: <>~20 watts<Cite id="balasubramanian-2021" /></>,
+    brainDetail: "for everything you think and do",
+    computer: <>up to 700 watts<Cite id="nvidia-h100" /></>,
+    computerDetail: "for a single H100 GPU",
   },
   {
-    label: "Plasticity",
-    brain: <>3–5% spine turnover<Cite id="zuo-2005" /></>,
-    brainDetail: "per 2 weeks, adult mouse cortex",
-    system: "<50 ms hot-swap",
-    systemDetail: "no retraining needed",
+    label: "Rewiring",
+    brain: <>3–5% of spines<Cite id="zuo-2005" /></>,
+    brainDetail: "every two weeks, in adult mice",
+    computer: "None",
+    computerDetail: "weights are frozen after training",
   },
   {
-    label: "Support Ratio",
-    brain: <>~1:1 glia:neuron<Cite id="azevedo-2009" /></>,
-    brainDetail: "~85B non-neuronal : ~86B neurons",
-    system: "~1:8 GPU:shard",
-    systemDetail: "I/O-bound topology",
+    label: "Backups",
+    brain: "None",
+    brainDetail: "one copy, handle with care",
+    computer: <>3 copies<Cite id="hdfs" /></>,
+    computerDetail: "of every block, by default, in Hadoop",
   },
 ];
 
 const AboutSection = () => (
-  <section className="relative z-10 py-32 px-6">
+  <section id="warmth" className="relative z-10 py-32 px-6">
     <div className="max-w-5xl mx-auto">
       <div className="grid md:grid-cols-2 gap-16 items-center">
         <m.div {...reveal("x", -30, { duration: 0.8 })}>
@@ -77,7 +77,7 @@ const AboutSection = () => (
                   {...reveal("y", 10, { delay: 0.4 + i * 0.1, duration: 0.5 })}
                   className="border-b border-border/50 pb-4 last:border-0 last:pb-0"
                 >
-                  <p className="font-body text-xs tracking-widest uppercase text-primary/70 mb-2">
+                  <p className="font-body text-xs tracking-widest uppercase text-primary/85 mb-2">
                     {stat.label}
                   </p>
                   <div className="grid grid-cols-[6fr_5fr] gap-3">
@@ -87,17 +87,16 @@ const AboutSection = () => (
                       <p className="font-body text-xs text-foreground/70 mt-0.5">{stat.brainDetail}</p>
                     </div>
                     <div>
-                      <p className="font-body text-[11px] uppercase tracking-wider text-primary/70 mb-0.5">Hyper-RAG</p>
-                      <p className="font-display text-base text-primary/90 leading-tight">{stat.system}</p>
-                      <p className="font-body text-xs text-foreground/70 mt-0.5">{stat.systemDetail}</p>
+                      <p className="font-body text-[11px] uppercase tracking-wider text-primary/85 mb-0.5">Computer</p>
+                      <p className="font-display text-base text-primary/90 leading-tight">{stat.computer}</p>
+                      <p className="font-body text-xs text-foreground/70 mt-0.5">{stat.computerDetail}</p>
                     </div>
                   </div>
                 </m.div>
               ))}
             </div>
             <p className="mt-6 border-t border-border/50 pt-4 font-body text-xs text-muted-foreground">
-              A thought experiment: the Hyper-RAG figures are imagined. The brain figures are real,
-              and each number in brackets leads to its paper.
+              All of these are real, and the numbers in brackets lead to their sources.
             </p>
           </div>
         </m.div>

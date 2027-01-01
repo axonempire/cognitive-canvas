@@ -4,7 +4,7 @@ import { references, type ReferenceId } from "@/lib/references";
 
 const anchorOf = (id: ReferenceId) => `ref-${id}`;
 
-/** A bracketed number after a figure. It opens the list at the end of the page and jumps to the paper. */
+/** A bracketed number after a figure. It opens the list at the end of the page and jumps to the source. */
 export const Cite = ({ id }: { id: ReferenceId }) => {
   const index = references.findIndex((reference) => reference.id === id);
   const { authors, year } = references[index];
@@ -35,7 +35,7 @@ const References = () => (
   <details className="group rounded-xl border border-border bg-card/60 backdrop-blur-sm font-body">
     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm text-foreground/80 transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
       <span>
-        References <span className="text-muted-foreground">· the papers behind the brain figures</span>
+        References <span className="text-muted-foreground">· the sources behind the figures</span>
       </span>
       <ChevronDown
         aria-hidden="true"
@@ -43,7 +43,7 @@ const References = () => (
       />
     </summary>
     <ol className="space-y-1 border-t border-border/60 px-3 py-4 text-sm leading-relaxed text-foreground/75">
-      {references.map(({ id, authors, year, title, journal, doi, figure }, i) => (
+      {references.map(({ id, authors, year, title, journal, url, figure }, i) => (
         <li
           key={id}
           id={anchorOf(id)}
@@ -54,7 +54,7 @@ const References = () => (
             <p>
               {authors} ({year}).{" "}
               <ExternalLink
-                href={`https://doi.org/${encodeURI(doi)}`}
+                href={url}
                 showArrow={false}
                 className="inline text-foreground underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
               >

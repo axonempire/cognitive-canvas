@@ -66,7 +66,7 @@ const HeroSection = () => (
           className="mt-10 lg:[@media(max-height:720px)]:mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href="#substrate"
+            href="#warmth"
             className="font-body px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-medium tracking-wide hover:opacity-90 transition-opacity box-glow"
           >
             Enter the Connectome

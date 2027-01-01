@@ -1,4 +1,6 @@
-/** The papers behind the brain figures, in the order the page first cites them. */
+const doi = (id: string) => `https://doi.org/${encodeURI(id)}`;
+
+/** The sources behind the figures, in the order the page first cites them. */
 export const references = [
   {
     id: "raichle-2002",
@@ -6,7 +8,7 @@ export const references = [
     year: 2002,
     title: "Appraising the brain's energy budget",
     journal: "PNAS",
-    doi: "10.1073/pnas.172399499",
+    url: doi("10.1073/pnas.172399499"),
     figure: "The brain is about 2% of the body's weight and uses about 20% of its energy.",
   },
   {
@@ -15,7 +17,7 @@ export const references = [
     year: 2003,
     title: "The cost of cortical computation",
     journal: "Current Biology",
-    doi: "10.1016/s0960-9822(03)00135-0",
+    url: doi("10.1016/s0960-9822(03)00135-0"),
     figure: "Spikes are so costly that the cortex can only afford about 0.16 per second per neuron. An estimate.",
   },
   {
@@ -24,7 +26,7 @@ export const references = [
     year: 2003,
     title: "Aging and the human neocortex",
     journal: "Experimental Gerontology",
-    doi: "10.1016/s0531-5565(02)00151-1",
+    url: doi("10.1016/s0531-5565(02)00151-1"),
     figure: "About 150 trillion synapses in the neocortex.",
   },
   {
@@ -33,17 +35,35 @@ export const references = [
     year: 1997,
     title: "Neocortical neuron number in humans: effect of sex and age",
     journal: "Journal of Comparative Neurology",
-    doi: "10.1002/(sici)1096-9861(19970728)384:2<312::aid-cne10>3.0.co;2-k",
+    url: doi("10.1002/(sici)1096-9861(19970728)384:2<312::aid-cne10>3.0.co;2-k"),
     figure: "19 billion neocortical neurons in women, 23 billion in men. ~21B is the midpoint, which makes ~7K synapses each.",
   },
   {
-    id: "wang-2016",
-    authors: "Wang et al.",
-    year: 2016,
-    title: "Firing frequency maxima of fast-spiking neurons in human, monkey, and mouse neocortex",
-    journal: "Frontiers in Cellular Neuroscience",
-    doi: "10.3389/fncel.2016.00239",
-    figure: "Human fast-spiking cells reach a mean of 338 Hz.",
+    id: "llama-2024",
+    authors: "Grattafiori et al.",
+    year: 2024,
+    title: "The Llama 3 Herd of Models",
+    journal: "arXiv",
+    url: "https://arxiv.org/abs/2407.21783",
+    figure: "The largest model has 405 billion parameters.",
+  },
+  {
+    id: "balasubramanian-2021",
+    authors: "Balasubramanian",
+    year: 2021,
+    title: "Brain power",
+    journal: "PNAS",
+    url: doi("10.1073/pnas.2107022118"),
+    figure: "The whole brain runs on about 20 watts.",
+  },
+  {
+    id: "nvidia-h100",
+    authors: "NVIDIA",
+    year: 2022,
+    title: "H100 Tensor Core GPU",
+    journal: "Product specifications",
+    url: "https://www.nvidia.com/en-us/data-center/h100/",
+    figure: "The SXM version is designed for up to 700 watts.",
   },
   {
     id: "zuo-2005",
@@ -51,18 +71,44 @@ export const references = [
     year: 2005,
     title: "Development of long-term dendritic spine stability in diverse regions of cerebral cortex",
     journal: "Neuron",
-    doi: "10.1016/j.neuron.2005.04.001",
+    url: doi("10.1016/j.neuron.2005.04.001"),
     figure: "In adult mice, 3–5% of dendritic spines are lost and formed over two weeks.",
   },
   {
-    id: "azevedo-2009",
-    authors: "Azevedo et al.",
-    year: 2009,
-    title:
-      "Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain",
-    journal: "Journal of Comparative Neurology",
-    doi: "10.1002/cne.21974",
-    figure: "86.1 billion neurons and 84.6 billion other cells in the adult male brain.",
+    id: "hdfs",
+    authors: "Apache Hadoop",
+    year: 2006,
+    title: "HDFS default settings",
+    journal: "Project documentation",
+    url: "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml",
+    figure: "Every file is stored as blocks. By default (dfs.replication), there are 3 copies of each.",
+  },
+  {
+    id: "wilson-1994",
+    authors: "Wilson & McNaughton",
+    year: 1994,
+    title: "Reactivation of hippocampal ensemble memories during sleep",
+    journal: "Science",
+    url: doi("10.1126/science.8036517"),
+    figure: "Cells that fired together while rats explored a place did so again in the sleep that followed.",
+  },
+  {
+    id: "quiroga-2005",
+    authors: "Quiroga et al.",
+    year: 2005,
+    title: "Invariant visual representation by single neurons in the human brain",
+    journal: "Nature",
+    url: doi("10.1038/nature03687"),
+    figure: "Some neurons respond to very different pictures of one person, and even to the written name.",
+  },
+  {
+    id: "nagel-1974",
+    authors: "Nagel",
+    year: 1974,
+    title: "What Is It Like to Be a Bat?",
+    journal: "The Philosophical Review",
+    url: doi("10.2307/2183914"),
+    figure: "An organism is conscious if there is something it is like to be that organism.",
   },
 ] as const;
 

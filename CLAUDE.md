@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Spike Machines" is a personal concept piece, not a product: a single page of static copy sections scrolling over a full-viewport, animated neural-tissue canvas. Its cognitive-science theme is deliberate, and it leads visitors to the author's CV and GitHub projects. Vite + React 18 + TypeScript + Tailwind 3 + framer-motion. There is no backend, no router and no data fetching.
+"Spike Machines" is a personal concept piece, not a product: a single page of static copy sections scrolling over a full-viewport, animated neural-tissue canvas. Its cognitive-science theme is deliberate, and the page is a hall: its doors lead to the author's CV, code, papers and writing. The voice is first person, concrete and a little playful. Prefer a true detail from the author's own work to a grand or technical-sounding phrase. Vite + React 18 + TypeScript + Tailwind 3 + framer-motion. There is no backend, no router and no data fetching.
 
 The repo is synced with [Lovable](https://lovable.dev): edits made there are committed here automatically, and commits pushed here show up there. Pull before starting work.
 
@@ -32,9 +32,11 @@ npm test -- src/neural/activity.test.ts -t "pulse"    # one test by name
 
 `npm run build` ends with `scripts/prerender.js`, which renders the page into `dist/index.html`, so it can be read before (and without) JavaScript. `src/main.tsx` then hydrates it. So the first render must not touch `window` or `document`, nor differ between visits; do that in effects.
 
-Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. `BehindSection` (`cvEntryId`) and the Sandbook card in `FeaturesSection`, whose repo is private, link to single entries on the CV site by element id; that site opens the entry named in the URL hash, so check the id exists there before adding or changing one.
+Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. Links to the CV site can name one entry by element id (`#proj-omid-ha-2015`); that site opens it, so check the id exists there before adding or changing one. Sandbook links there because its repo is private.
 
-In `AboutSection`, the brain figures are real and the Hyper-RAG figures are imagined. Each brain figure carries a `<Cite id=… />` to its paper in `src/lib/references.ts`, which `References` lists in a dropdown in the footer. Numbers follow the order of that array, so keep it in the order the page cites. Check that the paper states the figure before adding or changing one.
+Every figure on the page is real and carries a `<Cite id=… />` to its source in `src/lib/references.ts`, which `References` lists in a dropdown in the footer. Numbers follow the order of that array, so keep it in the order the page cites. Check that the source states the figure before adding or changing one.
+
+`QuestionsSection` holds six questions that brains and computers share. Each pairs a fact or a story with the author's own work, and ends in its doors (links). The first three answer the verbs `AboutSection` ends on: remember, adapt and persist.
 
 Entrance animations use framer-motion's `m` elements with `reveal(…)` from `src/lib/reveal.ts`. Import `m` from `framer-motion/m`, not `motion`, which works too but brings the whole library into the download.
 

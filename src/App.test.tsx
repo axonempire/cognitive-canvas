@@ -13,7 +13,7 @@ describe("page", () => {
   it("has a target for every link that stays on the page", () => {
     const { linksTo } = renderPage();
     const targets = linksTo("#").map(href => href.slice(1));
-    expect(targets).toContain("substrate");
+    expect(targets).toContain("warmth");
     expect(targets.filter(id => !document.getElementById(id))).toEqual([]);
   });
 

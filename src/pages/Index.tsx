@@ -1,8 +1,8 @@
 import NeuralCanvas from "@/components/NeuralCanvas";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
-import FeaturesSection from "@/components/FeaturesSection";
 import AboutSection from "@/components/AboutSection";
+import QuestionsSection from "@/components/QuestionsSection";
 import BehindSection from "@/components/BehindSection";
 import Footer from "@/components/Footer";
 
@@ -12,8 +12,8 @@ const Index = () => (
     <SiteHeader />
     <main>
       <HeroSection />
-      <FeaturesSection />
       <AboutSection />
+      <QuestionsSection />
       <BehindSection />
     </main>
     <Footer />

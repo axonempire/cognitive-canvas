@@ -1,4 +1,4 @@
-import References from "@/components/References";
+import References, { Cite } from "@/components/References";
 
 const Footer = () => (
   <footer className="relative z-10 border-t border-border/50 py-12 px-6">
@@ -11,7 +11,8 @@ const Footer = () => (
         <span className="font-display text-lg text-foreground">Spike Machines</span>
       </div>
       <p data-calm className="font-body text-xs text-muted-foreground tracking-wide">
-        A living network. Always firing. Always evolving.
+        Still firing, about once every six seconds per neuron
+        <Cite id="lennie-2003" />.
       </p>
     </div>
   </footer>

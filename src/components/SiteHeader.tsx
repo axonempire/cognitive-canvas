@@ -1,6 +1,6 @@
 import { Github } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
-import { GITHUB_URL, WASMER_URL } from "@/lib/links";
+import { CV_URL, GITHUB_URL, MEDIUM_URL, WASMER_URL } from "@/lib/links";
 
 const SiteHeader = () => (
   <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-6 py-4">
@@ -15,14 +15,31 @@ const SiteHeader = () => (
       </ExternalLink>{" "}
       by FPS
     </p>
-    <ExternalLink
-      href={GITHUB_URL}
-      showArrow={false}
-      className="-mr-2.5 h-11 w-11 shrink-0 justify-center rounded-full text-foreground/75 hover:text-primary transition-colors"
+    <nav
+      data-calm
+      aria-label="Elsewhere"
+      className="-mr-2.5 flex shrink-0 items-center font-body text-xs sm:text-sm text-foreground/75"
     >
-      <Github aria-hidden="true" className="h-6 w-6" />
-      <span className="sr-only">GitHub profile</span>
-    </ExternalLink>
+      <ExternalLink href={CV_URL} showArrow={false} className="h-11 px-2 sm:px-3 hover:text-primary transition-colors">
+        CV
+      </ExternalLink>
+      {/* No room for it on a phone, where "Meet the Mind Behind It" leads there too. */}
+      <ExternalLink
+        href={MEDIUM_URL}
+        showArrow={false}
+        className="max-sm:hidden h-11 px-3 hover:text-primary transition-colors"
+      >
+        Writing
+      </ExternalLink>
+      <ExternalLink
+        href={GITHUB_URL}
+        showArrow={false}
+        className="h-11 w-11 justify-center rounded-full hover:text-primary transition-colors"
+      >
+        <Github aria-hidden="true" className="h-6 w-6" />
+        <span className="sr-only">GitHub profile</span>
+      </ExternalLink>
+    </nav>
   </header>
 );
 

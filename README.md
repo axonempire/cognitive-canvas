@@ -2,7 +2,7 @@
 
 My corner of the web, at [www.spikemachines.ai](https://www.spikemachines.ai): one page, drawn over a living network of neurons, where my interest in brains meets my work in AI, databases and distributed systems.
 
-The network in the background is not a video. Each visit grows a new one, cell by cell: signals travel along the axons, wake the next neuron when enough of them arrive, and react to your cursor. It is drawn with plain WebGL 2, without a 3D library. The brain figures on the page are real, and each one cites its paper.
+The network in the background is not a video. Each visit grows a new one, cell by cell: signals travel along the axons, wake the next neuron when enough of them arrive, and react to your cursor. It is drawn with plain WebGL 2, without a 3D library. Every figure on the page is real and cites its source.
 
 ## Run it
 
@@ -23,7 +23,7 @@ It is built with React, TypeScript, Vite, Tailwind CSS and Framer Motion. Every 
 | `src/neural/connectome.ts` | Grows the network |
 | `src/neural/activity.ts` | Decides which neuron fires, and when |
 | `src/neural/renderer.ts` | Draws it |
-| `src/lib/references.ts` | The papers behind the figures |
+| `src/lib/references.ts` | The sources behind the figures |
 
 [CLAUDE.md](CLAUDE.md) explains how it all fits together, for people as much as for AI assistants.
 

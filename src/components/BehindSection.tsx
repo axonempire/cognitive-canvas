@@ -1,35 +1,33 @@
 import * as m from "framer-motion/m";
 import ExternalLink from "@/components/ExternalLink";
-import { CV_URL, GITHUB_URL } from "@/lib/links";
+import { CV_URL, GITHUB_URL, MEDIUM_URL, READING_GROUP_URL, SCHOLAR_URL } from "@/lib/links";
 import { pulseNeurons } from "@/lib/neuralPulse";
 import { reveal } from "@/lib/reveal";
 
-// The three verbs AboutSection ends on, each answered by real work.
-// `cvEntryId` is an element id on the CV site, which opens that entry when it is in the URL hash.
-const memories = [
+const doors = [
   {
-    verb: "Remember",
-    title: "Knotica",
-    year: "2026",
-    description:
-      "An agent turns sources into a wiki of linked pages, and repairs itself when its answers get worse.",
-    cvEntryId: "proj-knotica-2026",
+    name: "Code",
+    place: "GitHub",
+    href: GITHUB_URL,
+    description: "Agents, memory systems, many small experiments, and a Rust plugin for citing papers.",
   },
   {
-    verb: "Adapt",
-    title: "Hierarchical transfer learning",
-    year: "2019",
-    description:
-      "What a model learns about a broad category gives it a head start on the narrower ones. Published at ACL.",
-    cvEntryId: "proj-hierarchical-transfer-learning-2018",
+    name: "Writing",
+    place: "Medium",
+    href: MEDIUM_URL,
+    description: "Long posts on agents that improve themselves and what they should remember, with some Borges and Pink Floyd.",
   },
   {
-    verb: "Persist",
-    title: "Omid",
-    year: "2015",
-    description:
-      "High availability for the transaction manager in Yahoo's content platform, later an Apache project.",
-    cvEntryId: "proj-omid-ha-2015",
+    name: "Papers",
+    place: "Google Scholar",
+    href: SCHOLAR_URL,
+    description: "Eleven of them, from replicated web services to language models.",
+  },
+  {
+    name: "Reading",
+    place: "Meetup",
+    href: READING_GROUP_URL,
+    description: "The SF Cognitive Science Reading Group: books and papers on the mind, discussed every month by enthusiastic amateurs.",
   },
 ];
 
@@ -56,49 +54,39 @@ const BehindSection = () => (
         </figure>
 
         <p data-calm className="font-body text-foreground/75 leading-relaxed mb-8">
-          I'm Francisco Perez-Sorrosal, a research engineer. I build the harnesses,
-          memory and evaluation that make AI agents dependable. Spike Machines is
-          where I explore what brains can teach them.
+          I'm Francisco Perez-Sorrosal, a research engineer. I started out keeping databases and
+          distributed systems consistent, moved on to machine learning, and now build the harnesses,
+          memory and evaluation that make AI agents dependable. Brains, minds and philosophy are
+          what I read about in between. This page is the hall: pick a door.
         </p>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <ExternalLink
-            href={CV_URL}
-            className="font-body px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-medium tracking-wide hover:opacity-90 transition-opacity box-glow"
-          >
-            Read the full CV
-          </ExternalLink>
-          <ExternalLink
-            href={GITHUB_URL}
-            className="font-body py-2 text-foreground/75 hover:text-foreground transition-colors"
-          >
-            GitHub
-          </ExternalLink>
-        </div>
+        <ExternalLink
+          href={CV_URL}
+          className="font-body px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-medium tracking-wide hover:opacity-90 transition-opacity box-glow"
+        >
+          Read the full CV
+        </ExternalLink>
       </m.div>
 
       <ul className="rounded-2xl border border-border bg-card/60 backdrop-blur-sm px-8 py-2 divide-y divide-border/60">
-        {memories.map((memory, i) => (
+        {doors.map((door, i) => (
           <m.li
-            key={memory.verb}
+            key={door.name}
             {...reveal("y", 10, { delay: 0.2 + i * 0.1, duration: 0.5 })}
             onPointerEnter={pulseNeurons}
             onFocus={pulseNeurons}
           >
             <ExternalLink
-              href={`${CV_URL}#${memory.cvEntryId}`}
-              className="flex w-full items-start gap-4 py-6 text-primary/70 hover:text-primary transition-colors"
+              href={door.href}
+              className="flex w-full items-start gap-4 py-5 text-primary/70 hover:text-primary transition-colors"
             >
               <span className="flex-1">
-                <span className="block font-display text-2xl italic text-primary leading-none mb-3">
-                  {memory.verb}
+                <span className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <span className="font-display text-2xl italic text-primary leading-none">{door.name}</span>
+                  <span className="font-body text-xs text-muted-foreground">{door.place}</span>
                 </span>
-                <span className="flex items-baseline justify-between gap-4 font-body text-foreground mb-1">
-                  <span className="font-medium">{memory.title}</span>
-                  <span className="text-xs text-muted-foreground">{memory.year}</span>
-                </span>
-                <span className="block font-body text-sm text-muted-foreground leading-relaxed">
-                  {memory.description}
+                <span className="block font-body text-sm text-foreground/75 leading-relaxed">
+                  {door.description}
                 </span>
               </span>
             </ExternalLink>
