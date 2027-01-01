@@ -11,18 +11,18 @@ The repo is synced with [Lovable](https://lovable.dev): edits made there are com
 ## Commands
 
 ```sh
-pnpm install
-pnpm dev                                  # http://localhost:8080
-pnpm build                                # outputs to dist/, with the page's text already in the HTML
-pnpm lint
-pnpm exec tsc -p tsconfig.app.json        # type check
-pnpm test                                 # all tests, once
-pnpm test:watch
-pnpm test src/neural/activity.test.ts     # one file
-pnpm test src/neural/activity.test.ts -t "pulse"      # one test by name
+npm install
+npm run dev                               # http://localhost:8080
+npm run build                             # outputs to dist/, with the page's text already in the HTML
+npm run lint
+npx tsc -p tsconfig.app.json              # type check
+npm test                                  # all tests, once
+npm run test:watch
+npm test -- src/neural/activity.test.ts               # one file
+npm test -- src/neural/activity.test.ts -t "pulse"    # one test by name
 ```
 
-- **Use pnpm here, but keep `package-lock.json` in step**: the host (Wasmer) builds with npm from that file. After changing a dependency, run `npm install --package-lock-only`. The two bun lockfiles come from Lovable and are not kept up to date.
+- **Use npm**: the host (Wasmer) installs exactly what `package-lock.json` says, so it is the only lockfile.
 - **Plain `tsc --noEmit` checks nothing**: the root `tsconfig.json` has `"files": []`. Always pass `-p tsconfig.app.json`. `vite build` does not type check either.
 - The HMR error overlay is disabled in `vite.config.ts`, so compile errors appear only in the terminal and browser console.
 
@@ -30,7 +30,7 @@ pnpm test src/neural/activity.test.ts -t "pulse"      # one test by name
 
 `src/pages/Index.tsx` is the whole site: `NeuralCanvas` followed by the section components. The canvas is `fixed`, `z-index: 0` and `pointer-events-none`, so every section must be `relative z-10` to sit above it. Any other address gets `public/404.html` from the host.
 
-`pnpm build` ends with `scripts/prerender.js`, which renders the page into `dist/index.html`, so it can be read before (and without) JavaScript. `src/main.tsx` then hydrates it. So the first render must not touch `window` or `document`, nor differ between visits; do that in effects.
+`npm run build` ends with `scripts/prerender.js`, which renders the page into `dist/index.html`, so it can be read before (and without) JavaScript. `src/main.tsx` then hydrates it. So the first render must not touch `window` or `document`, nor differ between visits; do that in effects.
 
 Links off the site use `ExternalLink`, with base URLs in `src/lib/links.ts`. `BehindSection` (`cvEntryId`) and the Sandbook card in `FeaturesSection`, whose repo is private, link to single entries on the CV site by element id; that site opens the entry named in the URL hash, so check the id exists there before adding or changing one.
 
@@ -70,7 +70,7 @@ Every push to `main`, from here or from Lovable, goes live at https://www.spikem
 
 Those deployments run as the Wasmer user who connected the repo. If they fail within a second, with an empty log and "by Unknown user", Wasmer has lost that user: in the app's Git settings, disconnect the repo and connect it again. Connecting it again without disconnecting first changes nothing.
 
-`public/sws.toml` makes browsers check for a new version on every visit, except for fonts and built assets. `app.yaml` tells Wasmer's web server where to find it. A malformed file stops the server from starting, so try a change on the same server after `pnpm build`, then look at the headers with `curl -I http://localhost:8081`:
+`public/sws.toml` makes browsers check for a new version on every visit, except for fonts and built assets. `app.yaml` tells Wasmer's web server where to find it. A malformed file stops the server from starting, so try a change on the same server after `npm run build`, then look at the headers with `curl -I http://localhost:8081`:
 
 ```sh
 wasmer run wasmer/static-web-server@1.1.0 --net --volume "$PWD/dist:/opt/static_app" \
